@@ -207,10 +207,12 @@ def lenh_kiem_tra(duong_dan, khoi_cap):
           f"{'Dải host':<27}{'Broadcast':<14}{'Kết quả'}")
     so_loi = 0
     for r in ket_qua:
-        ket_luan = "ĐẠT" if not r["loi"] else "SAI: " + "; ".join(r["loi"])
+        ket_luan = "ĐẠT" if not r["loi"] else "SAI"
         so_loi += bool(r["loi"])
         print(f"  {r['mang']:<14}{r['so_host']:>5}{r['can']:>5}  {r['network']:<16}"
               f"{r['mask'] + ' /' + str(r['prefix']):<23}{r['dai_host']:<27}{r['broadcast']:<14}{ket_luan}")
+        for loi in r["loi"]:
+            print(f"      -> {loi}")
     for loi in loi_chung:
         print(f"  LỖI: {loi}")
     print(f"  Khối {khoi_cap}: dùng {tong['da_dung']}/{tong['tong']} địa chỉ, còn trống {tong['con_trong']}")
